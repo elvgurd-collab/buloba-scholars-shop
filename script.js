@@ -32,6 +32,6 @@ products.forEach(p => {
 document.getElementById("checkout").onclick = () => {
   const name = document.getElementById("name").value;
   const phone = document.getElementById("phone").value;
-  const msg = `Hello Buloba Scholar's shhop, I am ${name}.I want ${cart.join(",")}. Total: UGX ${total.toLocaleString()}. My phone: ${phone}`;
+  const msg = `Hello Buloba Scholar's shop, I am ${name}.I want ${cart.join(",")}. Total: UGX ${total.toLocaleString()}. My phone: ${phone}`;
   window.open("https://wa.me/256700580283?text="+encodeURIComponent(msg));
 };
