@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buloba Scholar's Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { margin: 0; background: #f4f6f8; }
+header { background: #14532d; color: white; padding: 20px; text-align: center; }
+header button { padding: 10px 16px; border: 0; border-radius: 8px; cursor: pointer; }
+#products { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; padding: 16px; }
+.card { background: white; padding: 16px; border-radius: 12px; }
+.price { color: #14532d; font-weight: bold; }
+.card button { width: 100%; padding: 10px; background: #16a34a; color: white; border: 0; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Buloba Scholar's Shop</h1>
+    <p>Scholastic materials in Ibanda</p>
+    <button>Cart (<span id="count">0</span>)</button>
+  </header>
+
+  <main id="products"></main>
+  <section style="padding:16px; text-align:center;">
+    <input id="name" placeholder="Your name" style="padding: 10px; margin: 5px;">
+    <input id="phone" placeholder="Phone e.g. 07xxxxxxxx" style="padding: 10px; margin:5px;">
+    <input id="email" placeholder="Email" style="padding: 10px; margin: 5px;">
+    <br>
+  <h2>Total: UGX <span id="total">0</span></h2>
+  <button id="checkout" style="padding:12px 24px; background:#14532d; color:white; border:0; border-radius:8px;">
+    Checkout / Pay Online
+  </button>
+</section>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
