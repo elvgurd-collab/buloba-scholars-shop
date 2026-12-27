@@ -12,7 +12,7 @@
     <p>Scholastic materials</p>
     <button>Cart🛒 (<span id="count">0</span>)</button>
   </header>
-
+<input id="searchInput" placeholder="🔍 Search pen, book, snack..." onkeyup="searchItems()" style="margin: 15px 0;">
   <main id="products"></main>
   <section style="padding:16px; text-align:center;">
     <input id="name" placeholder="Your name" style="padding: 10px; margin: 5px;">
@@ -27,5 +27,14 @@
 
 
   <script src="script.js"></script>
+   <script>
+    function searchItems(){
+      let value = document.getElementById("searchInput").value.toLowerCase();
+      document.querySelectorAll(".product, .card, .item").forEach(function(box){
+        box.style.display = box.innerText.toLowerCase().includes(value) ? "" : "none";
+      })
+    }
+  </script>
+  
 </body>
 </html>
