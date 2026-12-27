@@ -121,3 +121,20 @@ div:has(> .product) {
         justify-content: flex-start;
     }
 }
+.minus, .plus {
+  width: 32px !important;
+  height: 32px;
+  padding: 0 !important;
+  margin: 5px;
+  font-size: 18px;
+  display: inline-block;
+}
+
+.qty {
+    width: 50px;
+    text-align: center;
+    padding: 5px;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0 5px;
+}
