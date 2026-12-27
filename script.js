@@ -19,14 +19,23 @@ products.forEach(p => {
   card.innerHTML = `
     <h3>${p.name}</h3>
     <p class="price">UGX ${p.price.toLocaleString()}</p>
-    <button ${p.stock === 0 ? "disabled style='background:grey'" :""}>
-      ${p.stock === 0 ? "Sold Out" : "Add to Cart🛒"}
-      </button>`;
-    card.querySelector("button").onclick = () => {
-    cartCount++;
+    <div>
+<button class="minus">-</button>
+<input class="qty" type="number" value="1" min="1">
+<button class="plus">+</button>
+</div>
+<button class="add" ${p.stock === 0 ? "disabled style='background:grey'" : ""}>
+${p.stock === 0 ? "Sold Out" : "Add to Cart"}
+</button>`;
+let qtyInput = card.querySelector(".qty");
+card.querySelector(".plus").onclick = () => qtyInput.value = Number(qtyInput.value) + 1;
+card.querySelector(".minus").onclick = () => { if (qtyInput.value > 1) qtyInput.value = Number(qtyInput.value) - 1; };
+    card.querySelector(".add").onclick = () => {
+    let q = Number(qtyInput.value);
+      cartCount+= q;
     document.getElementById("count").textContent = cartCount;
-    total += p.price;
-    cart.push(p.name);
+    total += p.price * q;
+    cart.push(p.name + "x" + q);
     document.getElementById("total").textContent = total.toLocaleString();
   };
   box.appendChild(card);
