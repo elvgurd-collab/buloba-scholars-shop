@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Buloba Scholar's Shop</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
@@ -14,7 +14,7 @@
     <button>Cart🛒 (<span id="count">0</span>)</button>
   </header>
 <input id="searchInput" placeholder="🔍 Search pen, book, snack..." onkeyup="searchItems()" style="margin: 15px 0;">
-<div class="categories">
+<div class="categories" style="text-align:center; margin:10px;">
   <button onclick="filterCat('All')">All</button>
   <button onclick="filterCat('Stationery')">Stationery</button>
   <button onclick="filterCat('Books')">Books</button>
