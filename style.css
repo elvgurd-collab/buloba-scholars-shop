@@ -1,0 +1,81 @@
+ * { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { margin: 0; background: #EEF2FF; }
+header { background: #1F33A6; color: white; padding: 20px; text-align: center; }
+header button { padding: 10px 16px; border: 0; border-radius: 8px; cursor: pointer; }
+#products { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; padding: 16px; }
+.card { background: white; padding: 16px; border-radius: 12px; }
+.price { color: #1F33A6; font-weight: bold; }
+.card button { width: 100%; padding: 10px; background: #1F33A6; color: white; border: 0; border-radius: 8px; cursor: pointer; }
+ 
+button{
+  background:#0a4fd6;
+  color:white;
+  border:none;
+  padding:14px 22px;
+  border-radius:16px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 0 18px rgba(10,79,214,0.55);
+}
+button:active{
+  transform:scale(0.97);
+}
+ .product, .card, .item, .box{
+  background:white;
+  border-radius:22px;
+  padding:18px;
+  border:none;
+  box-shadow:0 8px 24px rgba(0,0,0,0.10);
+}
+button{
+  transition:0.25s;
+}
+button:hover{
+  transform:translateY(-3px) scale(1.03);
+  box-shadow:0 0 26px rgba(10,79,214,0.85);
+}
+.product, .card, .item, .box{
+  transition:0.25s;
+}
+.product:hover, .card:hover, .item:hover, .box:hover{
+  transform:translateY(-6px);
+  box-shadow:0 16px 34px rgba(0,0,0,0.16);
+}
+body{
+  font-family:-apple-system, Arial, sans-serif;
+}
+input, select, textarea{
+  width:100%;
+  box-sizing:border-box;
+  background:#f2f2f7;
+  border:2px solid transparent;
+  border-radius:14px;
+  padding:14px 16px;
+  font-size:16px;
+  outline:none;
+  transition:0.25s;
+}
+input:focus, select:focus, textarea:focus{
+  background:white;
+  border-color:#0a4fd6;
+  box-shadow:0 0 0 4px rgba(10,79,214,0.15);
+}body{
+  font-family:-apple-system, Arial, sans-serif;
+}
+input, select, textarea{
+  width:100%;
+  box-sizing:border-box;
+  background:#f2f2f7;
+  border:2px solid transparent;
+  border-radius:14px;
+  padding:14px 16px;
+  font-size:16px;
+  outline:none;
+  transition:0.25s;
+}
+input:focus, select:focus, textarea:focus{
+  background:white;
+  border-color:#0a4fd6;
+  box-shadow:0 0 0 4px rgba(10,79,214,0.15);
+}
