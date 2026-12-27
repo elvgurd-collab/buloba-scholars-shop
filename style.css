@@ -138,3 +138,41 @@ div:has(> .product) {
   font-weight: bold;
   margin: 0 5px;
 }
+#topBar{position:sticky;top:0;background:white;padding:10px;z-index:99}
+.page{
+position:fixed;
+top:70px;
+left:5%;
+right:5%;
+max-height:80vh;
+overflow:auto;
+background:white;
+padding:20px;
+border:2px solid #333;
+z-index:1000;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+.page table{border-collapse:collapse}
+.page td,.page th{padding:10px;text-align:center}
+footer{text-align:center;padding:20px;background:#222;color:white;margin-top:30px}
+
+body{background:#f1f1f2;font-family:Arial}
+#topBar{background:#1565c0;color:white}
+#topBar button{background:white;border:none;padding:8px;border-radius:5px}
+#banner{background:linear-gradient(90deg,#1565c0,#42a5f5);color:white;text-align:center;padding:35px 10px;font-size:24px;font-weight:bold;margin:10px;border-radius:10px}
+#flash{background:#0d47a1;color:white;padding:12px;margin:10px;border-radius:10px;font-weight:bold;font-size:20px}
+#sideMenu{display:none;position:fixed;top:0;left:0;width:75%;height:100%;background:white;z-index:2000;padding:20px;box-shadow:5px 0 20px rgba(0,0,0,.4)}
+#sideMenu p{padding:12px;border-bottom:1px solid #eee;cursor:pointer}
+#bottomNav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px;z-index:999;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
+#bottomNav button{background:none;border:none;font-size:13px}
+footer{margin-bottom:70px}
+
+#topBar button{color:#1565c0;font-weight:bold}
+#bottomNav button{color:#1565c0;font-weight:bold}
+#sideMenu{color:black}
+button{color:#1565c0}
+.add,.plus,.minus{color:white}
+
+button{background:white;color:#0d47a1;border:1px solid #0d47a1;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+.add,.plus,.minus{background:#1565c0;color:white;border:none}
+#bottomNav button{border:none}
