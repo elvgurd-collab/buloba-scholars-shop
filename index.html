@@ -7,12 +7,68 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div id="topBar">
+<button onclick="showPage('cartPage')">🛒 View Cart</button>
+<button onclick="showPage('reqPage')">📋 Requirement Sheet</button>
+<button onclick="showPage('loginPage')">👤 Login</button>
+<span id="userName"></span>
+</div>
+<button onclick="sideMenu.style.display='block'">☰ Menu</button>
+<div id="sideMenu">
+<button onclick="sideMenu.style.display='none'">✕</button>
+<h3>MY ACCOUNT</h3>
+<p onclick="showPage('cartPage')">🛒 My Cart</p>
+<p onclick="showPage('reqPage')">📋 Requirement Sheet</p>
+<p onclick="loginBtnClick()">👤 My Account</p>
+<h3>CATEGORIES</h3>
+<p>📚 Books</p><p>🧼 Hygiene</p><p>👕 Uniform</p><p>🍽️ Food</p>
+</div>
+
+<div id="banner">🎒 BACK TO SCHOOL - Up to -50% OFF</div>
+<div id="flash">⚡ Flash Sales <span id="timer"></span></div>
+
+<div id="bottomNav">
+<button onclick="window.scrollTo(0,0)">🏠<br>Home</button>
+<button onclick="showPage('reqPage')">📋<br>Requirements</button>
+<button onclick="showPage('cartPage')">🛒<br>Cart</button>
+<button onclick="loginBtnClick()">👤<br>Account</button>
+</div>
+
+<div id="cartPage" class="page" style="display:none">
+<h2>My Cart</h2>
+<div id="cartItems"></div>
+<h3 id="cartTotalText"></h3>
+<button onclick="hidePages()">Close</button>
+</div>
+
+<div id="reqPage" class="page" style="display:none">
+<h2>School Requirement Sheet</h2>
+<button onclick="buyAllReq()">BUY ALL</button>
+<table border="1" width="100%">
+<tr><th>Item</th><th>Qty</th><th>Price</th><th>Buy</th></tr>
+<tbody id="reqBody"></tbody>
+</table>
+<button onclick="hidePages()">Close</button>
+</div>
+
+<div id="loginPage" class="page" style="display:none">
+<h2>Student Login</h2>
+<input id="stuName" placeholder="Full name"><br><br>
+<input id="stuClass" placeholder="Class e.g. S.2"><br><br>
+<input id="stuPass" type="password" placeholder="Password"><br><br>
+<button onclick="registerStudent()">Create Account</button>
+<button onclick="loginStudent()">Login</button>
+<button onclick="logoutStudent()">Logout</button>
+<p id="loginMsg"></p>
+<button onclick="hidePages()">Close</button>
+</div>
   <header>
     <img src="badge.jpg" style="width:90px; border-radius:12px; margin-bottom:8px;"> 
     <h1>Buloba Scholar's Shop</h1>
     <p>Scholastic materials</p>
     <button>Cart🛒 (<span id="count">0</span>)</button>
   </header>
+  
 <input id="searchInput" placeholder="🔍 Search pen, book, snack..." onkeyup="searchItems()" style="margin: 15px 0;">
 <div class="categories" style="text-align:center; margin:10px;">
   <button onclick="filterCat('All')">All</button>
@@ -32,6 +88,14 @@
     Checkout / Pay Online
   </button>
 </section>
+<div id="adminPage" class="page" style="display:none">
+<h2>Admin - My Clients</h2>
+<div id="adminList"></div>
+<button onclick="hidePages()">Close</button>
+</div>
+
+
+<footer>© 2026 School Shop. All Rights Reserved.</footer>
 
 
   <script src="script.js"></script>
