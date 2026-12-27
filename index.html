@@ -10,7 +10,7 @@
   <div id="topBar">
 <button onclick="showPage('cartPage')">🛒 View Cart</button>
 <button onclick="showPage('reqPage')">📋 Requirement Sheet</button>
-<button onclick="showPage('loginPage')">👤 Login</button>
+<button onclick="accountPage.style.display='block'">👤 Login </button>
 <span id="userName"></span>
 </div>
 <button onclick="sideMenu.style.display='block'">☰ Menu</button>
@@ -27,11 +27,37 @@
 <div id="banner">🎒 BACK TO SCHOOL - Up to -50% OFF</div>
 <div id="flash">⚡ Flash Sales <span id="timer"></span></div>
 
+<div id="accountPage">
+<button onclick="accountPage.style.display='none'">✕ Close</button>
+<h2>👤 My Account</h2>
+<p style="text-align:center;font-weight:bold">
+<span id="tabCreate" onclick="showCreate()" style="color:#1565c0;cursor:pointer">Create Account</span>
+&nbsp;|&nbsp;
+<span id="tabLogin" onclick="showLogin()" style="color:gray;cursor:pointer">Login</span>
+</p>
+<input id="studentName" placeholder="Student Name">
+<select id="studentClass">
+<option value="">Select Class</option>
+<option>P1</option><option>P2</option><option>P3</option>
+<option>P4</option><option>P5</option><option>P6</option><option>P7</option>
+<option>S1</option><option>S2</option><option>S3</option>
+<option>S4</option><option>S5</option><option>S6</option>
+</select>
+<input id="accEmail" placeholder="Email or Student Name">
+<input id="accPass" type="password" placeholder="Password">
+<button class="add" onclick="alert('Welcome '+accEmail.value)">LOGIN</button>
+<p>New here? <b style="color:#1565c0;cursor:pointer" onclick="fullName.style.display='block';className.style.display='block'">Create account</b></p>
+<hr>
+<p>📦 My Orders</p>
+<p>❤️ Saved Items</p>
+<p>📋 Requirement Sheet</p>
+</div>
+
 <div id="bottomNav">
 <button onclick="window.scrollTo(0,0)">🏠<br>Home</button>
 <button onclick="showPage('reqPage')">📋<br>Requirements</button>
 <button onclick="showPage('cartPage')">🛒<br>Cart</button>
-<button onclick="loginBtnClick()">👤<br>Account</button>
+<button onclick="accountPage.style.display='block'">👤<br>Account</button>
 </div>
 
 <div id="cartPage" class="page" style="display:none">
@@ -115,4 +141,4 @@ function filterCat(cat){
 }
 </script>
 </body>
-</html>
+</html>s
