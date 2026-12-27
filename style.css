@@ -79,3 +79,24 @@ input:focus, select:focus, textarea:focus{
   border-color:#0a4fd6;
   box-shadow:0 0 0 4px rgba(10,79,214,0.15);
 }
+* { box-sizing: border-box; }
+
+#searchInput {
+  display: block;
+  width: 90%;
+  max-width: 500px;
+  margin: 15px auto;
+  padding: 12px;
+}
+
+div:has(> .product) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  padding: 15px;
+}
+
+.product {
+  width: 200px;
+}
