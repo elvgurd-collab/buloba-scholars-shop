@@ -178,3 +178,13 @@ button{background:white;color:#0d47a1;border:1px solid #0d47a1;padding:8px 14px;
 #bottomNav button{border:none}
 
 #reqPage,#cartPage{max-height:85vh;overflow-y:auto;padding-bottom:80px}
+
+#accountPage{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:white;z-index:3000;padding:20px;overflow-y:auto}
+#accountPage input{display:block;width:90%;padding:14px;margin:12px 0;border:1px solid #ccc;border-radius:8px}
+#accountPage .add{width:95%;padding:14px;font-size:17px}
+#accountPage p{padding:12px;border-bottom:1px solid #eee}
+
+#studentName,#studentClass{display:block;width:90%;padding:14px;margin:12px auto;border:2px solid #90caf9;border-radius:8px;background:white;color:black}
+
+#accountPage .add{color: white;}
+
