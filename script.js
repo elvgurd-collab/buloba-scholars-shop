@@ -46,3 +46,106 @@ document.getElementById("checkout").onclick = () => {
   const msg = `Hello Buloba Scholar's shop, I am ${name}.I want ${cart.join(",")}. Total: UGX ${total.toLocaleString()}. My phone: ${phone}`;
   window.open("https://wa.me/256700580283?text="+encodeURIComponent(msg));
 };
+let requirements=[
+{name:"Exercise Books",qty:12,price:2000},
+{name:"Pens",qty:5,price:1000},
+{name:"Soap",qty:4,price:3000},
+{name:"Toilet Paper",qty:6,price:1500},
+{name:"Broom",qty:1,price:5000}
+];
+
+function hidePages(){document.querySelectorAll(".page").forEach(p=>p.style.display="none");}
+function showPage(id){hidePages();document.getElementById(id).style.display="block";if(id=="cartPage")renderCartPage();}
+
+function renderCartPage(){
+let html="";
+if(cart.length==0) html="<p>Cart is empty</p>";
+cart.forEach(function(item,i){ html+="<p>"+(i+1)+". "+item+"</p>"; });
+document.getElementById("cartItems").innerHTML=html;
+document.getElementById("cartTotalText").textContent="Total: UGX "+total;
+}
+
+function renderReq(){
+document.getElementById("reqBody").innerHTML=requirements.map((r,i)=>`
+<tr><td>${r.name}</td><td>${r.qty}</td><td>${r.price}</td>
+<td><button onclick="buyReq(${i})">Buy</button></td></tr>`).join("");
+}
+renderReq();
+
+function buyReq(i){
+let r=requirements[i];
+cart.push(r.name+" x"+r.qty);
+cartCount+=r.qty;
+total+=r.price*r.qty;
+alert(r.name+" added to cart");
+updateCartUI();
+}
+function buyAllReq(){requirements.forEach((r,i)=>buyReq(i));alert("All requirements added!");showPage("cartPage");}
+
+function registerStudent(){
+let user={name:stuName.value,class:stuClass.value,pass:stuPass.value};
+localStorage.setItem("student_"+user.name,JSON.stringify(user));
+loginMsg.textContent="Account created, now click Login";
+}
+function loginStudent(){
+let saved=JSON.parse(localStorage.getItem("student_"+stuName.value));
+if(saved&&saved.pass==stuPass.value){
+localStorage.setItem("currentStudent",saved.name);
+userName.textContent="Hi, "+saved.name+" ("+saved.class+")";
+loginMsg.textContent="Login successful";
+}else loginMsg.textContent="Wrong name or password";
+}
+function logoutStudent(){localStorage.removeItem("currentStudent");userName.textContent="";loginMsg.textContent="Logged out";}
+if(localStorage.getItem("currentStudent"))userName.textContent="Hi, "+localStorage.getItem("currentStudent");
+function updateCartUI(){
+let c=document.getElementById("cartCount");
+if(c) c.textContent=cartCount;
+let t=document.getElementById("total");
+if(t) t.textContent=total;
+let t2=document.getElementById("cartTotal");
+if(t2) t2.textContent=total;
+if(document.getElementById("cartPage").style.display=="block") renderCartPage();
+}
+setInterval(updateCartUI,500);
+function openAdmin(){
+let pass=prompt("Admin password");
+if(pass!="1234"){alert("Wrong password");return;}
+showPage('adminPage');
+renderAdmin();
+}
+function renderAdmin(){
+let html="";
+for(let i=0;i<localStorage.length;i++){
+let key=localStorage.key(i);
+if(key.startsWith("student_")){
+let s=JSON.parse(localStorage.getItem(key));
+let myCart=localStorage.getItem("cart_"+s.name)||"No items yet";
+html+="<p><b>"+s.name+"</b> - "+s.class+"<br>Cart: "+myCart+"<br><button onclick=\"deleteStudent('"+s.name+"')\">Delete</button></p><hr>";
+}
+}
+adminList.innerHTML=html||"No students registered yet";
+}
+function deleteStudent(name){
+localStorage.removeItem("student_"+name);
+localStorage.removeItem("cart_"+name);
+renderAdmin();
+}
+setInterval(function(){
+let me=localStorage.getItem("currentStudent");
+if(me) localStorage.setItem("cart_"+me,cart.join(", ")+" | Total UGX "+total);
+},1000);
+document.addEventListener("keydown",function(e){
+if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()=="a") openAdmin();
+});
+if(location.hash=="#admin") openAdmin();
+
+let banners=["🎒 BACK TO SCHOOL - Up to -50% OFF","📚 Requirement Sheet - Buy All in 1 Click","🧼 Hygiene Deals This Week"];
+let b=0;
+setInterval(function(){b=(b+1)%banners.length;banner.textContent=banners[b];},3000);
+
+setInterval(function(){
+let end=new Date();end.setHours(23,59,59);
+let d=end-new Date();
+let h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
+timer.textContent=h+"h : "+m+"m : "+s+"s";
+},1000);
