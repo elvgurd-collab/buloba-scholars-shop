@@ -143,9 +143,29 @@ let banners=["🎒 BACK TO SCHOOL - Up to -50% OFF","📚 Requirement Sheet - Bu
 let b=0;
 setInterval(function(){b=(b+1)%banners.length;banner.textContent=banners[b];},3000);
 
+studentName.onchange=()=>localStorage.studentName=studentName.value;
+studentClass.onchange=()=>localStorage.studentClass=studentClass.value;
+studentName.value=localStorage.studentName||"";
+studentClass.value=localStorage.studentClass||"";
+
 setInterval(function(){
 let end=new Date();end.setHours(23,59,59);
 let d=end-new Date();
 let h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
 timer.textContent=h+"h : "+m+"m : "+s+"s";
-},1000);
+},1000); 
+
+
+
+function showCreate(){
+studentName.style.display="block";
+studentClass.style.display="block";
+tabCreate.style.color="#1565c0";
+tabLogin.style.color="gray";
+}
+function showLogin(){
+studentName.style.display="none";
+studentClass.style.display="none";
+tabLogin.style.color="#1565c0";
+tabCreate.style.color="gray";
+}
