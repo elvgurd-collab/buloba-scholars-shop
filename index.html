@@ -1,144 +1,77 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Buloba Scholar's Shop</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div id="topBar">
-<button onclick="showPage('cartPage')">🛒 View Cart</button>
-<button onclick="showPage('reqPage')">📋 Requirement Sheet</button>
-<button onclick="accountPage.style.display='block'">👤 Login </button>
-<span id="userName"></span>
-</div>
-<button onclick="sideMenu.style.display='block'">☰ Menu</button>
-<div id="sideMenu">
-<button onclick="sideMenu.style.display='none'">✕</button>
-<h3>MY ACCOUNT</h3>
-<p onclick="showPage('cartPage')">🛒 My Cart</p>
-<p onclick="showPage('reqPage')">📋 Requirement Sheet</p>
-<p onclick="loginBtnClick()">👤 My Account</p>
-<h3>CATEGORIES</h3>
-<p>📚 Books</p><p>🧼 Hygiene</p><p>👕 Uniform</p><p>🍽️ Food</p>
-</div>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scholar's Shop</title><link rel="stylesheet" href="style.css"></head><body>
+<header><span class="logo"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#eaf7fd"/><path d="M50 18 L88 36 L50 54 L12 36 Z" fill="#006db6"/><path d="M30 45 V66 C30 76 70 76 70 66 V45 L50 55 Z" fill="#00b2ee"/><rect x="84" y="36" width="4" height="24" fill="#ffb300"/><circle cx="86" cy="64" r="5" fill="#ffb300"/><text x="50" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#006db6">S</text></svg>Scholar's Shop</span><span>
+<button onclick="show('shop')">🏠 Home</button>
+<button onclick="show('cartPage')">🛒 Cart <span id="cartCount">0</span></button>
+<button onclick="show('profile')">👤 <span id="profileName">Student</span></button>
+<button onclick="show('admin')">📊 Dashboard</button></span></header>
 
-<div id="banner">🎒 BACK TO SCHOOL - Up to -50% OFF</div>
-<div id="flash">⚡ Flash Sales <span id="timer"></span></div>
+<section id="shop">
+<div class="hero"><span class="logo"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="white"/><path d="M50 18 L88 36 L50 54 L12 36 Z" fill="#006db6"/><path d="M30 45 V66 C30 76 70 76 70 66 V45 L50 55 Z" fill="#00b2ee"/><rect x="84" y="36" width="4" height="24" fill="#ffb300"/><circle cx="86" cy="64" r="5" fill="#ffb300"/><text x="50" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#006db6">S</text></svg></span><h1>Scholar's Shop</h1><p>Books, stationery, uniforms and school essentials</p>
+<input id="search" placeholder="🔍 Search products..." oninput="render()"></div>
+<div class="cats"><button onclick="setCat('All')">All</button><button onclick="setCat('Books')">📚 Books</button>
+<button onclick="setCat('Stationery')">✏️ Stationery</button><button onclick="setCat('Uniform')">👕 Uniform</button>
+<button onclick="setCat('Bags')">🎒 Bags</button><button onclick="setCat('Offers')">🔥 Offers</button></div>
+<p id="status" style="padding:0 14px;color:#0096dc">Loading products from Firebase...</p>
+<div class="grid" id="shopProducts"></div>
+<footer><b>Scholar's Shop</b><p>Open Monday to Saturday</p><p>WhatsApp orders welcome</p></footer></section>
 
-<div id="accountPage">
-<button onclick="accountPage.style.display='none'">✕ Close</button>
-<h2>👤 My Account</h2>
-<p style="text-align:center;font-weight:bold">
-<span id="tabCreate" onclick="showCreate()" style="color:#1565c0;cursor:pointer">Create Account</span>
-&nbsp;|&nbsp;
-<span id="tabLogin" onclick="showLogin()" style="color:gray;cursor:pointer">Login</span>
-</p>
-<input id="studentName" placeholder="Student Name">
-<select id="studentClass">
-<option value="">Select Class</option>
-<option>P1</option><option>P2</option><option>P3</option>
-<option>P4</option><option>P5</option><option>P6</option><option>P7</option>
-<option>S1</option><option>S2</option><option>S3</option>
-<option>S4</option><option>S5</option><option>S6</option>
-</select>
-<input id="accEmail" placeholder="Email or Student Name">
-<input id="accPass" type="password" placeholder="Password">
-<button class="add" onclick="alert('Welcome '+accEmail.value)">LOGIN</button>
-<p>New here? <b style="color:#1565c0;cursor:pointer" onclick="fullName.style.display='block';className.style.display='block'">Create account</b></p>
-<hr>
-<p>📦 My Orders</p>
-<p>❤️ Saved Items</p>
-<p>📋 Requirement Sheet</p>
-</div>
+<section id="cartPage" class="hidden"><div class="card"><h2>🛒 Your Cart</h2>
+<div id="cartList"></div><h3 id="cartTotal"></h3>
+<input id="customerName" placeholder="Student name">
+<input id="customerClass" placeholder="Class e.g. S.2">
+<input id="customerEmail" type="email" placeholder="Email for receipt (optional)">
+<input id="customerPhone" type="tel" placeholder="WhatsApp number e.g. 0700000000">
+<button onclick="checkout()">Checkout</button><button onclick="whatsappOrder()">WhatsApp Order</button></div></section>
 
-<div id="bottomNav">
-<button onclick="window.scrollTo(0,0)">🏠<br>Home</button>
-<button onclick="showPage('reqPage')">📋<br>Requirements</button>
-<button onclick="showPage('cartPage')">🛒<br>Cart</button>
-<button onclick="accountPage.style.display='block'">👤<br>Account</button>
-</div>
+<section id="profile" class="hidden"><div class="card"><h2>👤 Student Profile</h2>
+<input id="studentName" placeholder="Your name"><input id="studentClass" placeholder="Your class">
+<input id="studentEmail" type="email" placeholder="Your email">
+<input id="studentPhone" type="tel" placeholder="Your WhatsApp number">
+<button onclick="saveProfile()">Save Profile</button><p id="myOrders"></p></div></section>
 
-<div id="cartPage" class="page" style="display:none">
-<h2>My Cart</h2>
-<div id="cartItems"></div>
-<h3 id="cartTotalText"></h3>
-<button onclick="hidePages()">Close</button>
-</div>
+<section id="admin" class="hidden"><div class="dash">
+<aside class="side">
+<button onclick="adminPage('overview')">📊<br>Overview</button>
+<button onclick="adminPage('manageProducts')">📦<br>Products</button>
+<button onclick="adminPage('manageOrders')">🧾<br>Orders</button>
+<button onclick="adminPage('manageCustomers')">👥<br>Customers</button>
+<button onclick="adminPage('settings')">⚙️<br>Settings</button></aside>
+<div class="main">
+<div id="overview">
+<h2 style="margin:4px">Sales dashboard 2026</h2><small>All amounts in UGX</small>
+<div class="kpis" style="margin-top:12px">
+<div class="kpi"><small>TOTAL QUANTITY</small><h2 id="kQty">0</h2></div>
+<div class="kpi"><small>TOTAL AMOUNT</small><h2 id="kAmount">0</h2></div>
+<div class="kpi"><small>TOTAL PROFIT (EST)</small><h2 id="kProfit">0</h2></div>
+<div class="kpi"><small>AVG UNIT PRICE</small><h2 id="kUnit">0</h2></div>
+<div class="kpi"><small>STOCK VALUE</small><h2 id="kStock">0</h2></div>
+<div class="kpi"><small>ORDERS / CUSTOMERS</small><h2 id="kOrders">0</h2></div></div>
+<div class="panel"><h3>PAYMENT RECORD</h3><div id="lineChart"></div>
+<p style="text-align:center;color:#64748b">Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec</p></div>
+<div class="cols">
+<div class="panel"><h3>TOP PRODUCTS</h3><div id="topBars"></div></div>
+<div class="panel"><h3>THE YEAR SUMMARY</h3><div class="pie" id="pie"></div><div id="pieLegend"></div></div>
+<div class="panel"><h3>MONTHLY SALES</h3><div id="monthBars"></div></div>
+</div></div>
+<div id="manageProducts" class="hidden"><div class="card"><h3>Add / Update Product</h3>
+<button onclick="seedProducts()">➕ Add Sample Items</button>
+<input id="pName" placeholder="Product name"><input id="pPrice" type="number" placeholder="Price UGX">
+<input id="pOldPrice" type="number" placeholder="Old price, optional">
+<input id="pStock" type="number" placeholder="Stock">
+<select id="pCat"><option>Books</option><option>Stationery</option><option>Uniform</option><option>Bags</option></select>
+<input id="pImg" placeholder="Image link"><button onclick="saveProduct()">Save Product</button></div>
+<div class="card" id="productList"></div></div>
+<div id="manageOrders" class="hidden"><div id="orderList"></div></div>
+<div id="manageCustomers" class="hidden"><div class="card" id="customerList"></div></div>
+<div id="settings" class="hidden"><div class="card"><h3>Settings</h3>
+<input id="newPass" placeholder="New admin password">
+<button onclick="localStorage.adminPass=newPass.value;alert('Password changed')">Change Password</button>
+<button onclick="adminLogged=false;show('shop')">Logout Dashboard</button></div></div>
+</div></div></section>
+<div id="modal"><div class="card" id="modalBody"></div></div>
 
-<div id="reqPage" class="page" style="display:none">
-<h2>School Requirement Sheet</h2>
-<button onclick="buyAllReq()">BUY ALL</button>
-<table border="1" width="100%">
-<tr><th>Item</th><th>Qty</th><th>Price</th><th>Buy</th></tr>
-<tbody id="reqBody"></tbody>
-</table>
-<button onclick="hidePages()">Close</button>
-</div>
-
-<div id="loginPage" class="page" style="display:none">
-<h2>Student Login</h2>
-<input id="stuName" placeholder="Full name"><br><br>
-<input id="stuClass" placeholder="Class e.g. S.2"><br><br>
-<input id="stuPass" type="password" placeholder="Password"><br><br>
-<button onclick="registerStudent()">Create Account</button>
-<button onclick="loginStudent()">Login</button>
-<button onclick="logoutStudent()">Logout</button>
-<p id="loginMsg"></p>
-<button onclick="hidePages()">Close</button>
-</div>
-  <header>
-    <img src="badge.jpg" style="width:90px; border-radius:12px; margin-bottom:8px;"> 
-    <h1>Buloba Scholar's Shop</h1>
-    <p>Scholastic materials</p>
-    <button>Cart🛒 (<span id="count">0</span>)</button>
-  </header>
-  
-<input id="searchInput" placeholder="🔍 Search pen, book, snack..." onkeyup="searchItems()" style="margin: 15px 0;">
-<div class="categories" style="text-align:center; margin:10px;">
-  <button onclick="filterCat('All')">All</button>
-  <button onclick="filterCat('Stationery')">Stationery</button>
-  <button onclick="filterCat('Books')">Books</button>
-  <button onclick="filterCat('Snacks')">Snacks</button>
-  <button onclick="filterCat('Uniform')">Uniform</button>
-</div>
-  <main id="products"></main>
-  <section style="padding:16px; text-align:center;">
-    <input id="name" placeholder="Your name" style="padding: 10px; margin: 5px;">
-    <input id="phone" placeholder="Phone e.g. 07xxxxxxxx" style="padding: 10px; margin:5px;">
-    <input id="email" placeholder="Email" style="padding: 10px; margin: 5px;">
-    <br>
-  <h2>Total: UGX <span id="total">0</span></h2>
-  <button id="checkout" style="padding:12px 24px; background:#14532d; color:white; border:0; border-radius:8px;">
-    Checkout / Pay Online
-  </button>
-</section>
-<div id="adminPage" class="page" style="display:none">
-<h2>Admin - My Clients</h2>
-<div id="adminList"></div>
-<button onclick="hidePages()">Close</button>
-</div>
-
-
-<footer>© 2026 School Shop. All Rights Reserved.</footer>
-
-
-  <script src="script.js"></script>
-  <script>
-    function searchItems(){
-      let value = document.getElementById("searchInput").value.toLowerCase();
-      document.querySelectorAll(".product, .card, .item").forEach(function(box){
-        box.style.display = box.innerText.toLowerCase().includes(value) ? "" : "none";
-      })
-    }
-  </script>
-  <script>
-function filterCat(cat){
-  document.querySelectorAll(".card").forEach(function(box){
-    box.style.display = (cat == "All" || box.dataset.category == cat) ? "" : "none";
-  });
-}
-</script>
-</body>
-</html>s
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+</body></html>
