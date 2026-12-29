@@ -144,3 +144,6 @@ async function deleteProduct(id){try{if(confirm("Delete product?"))await db.coll
 function setStatus(id,s){db.collection("orders").doc(id).update({status:s}).catch(e=>alert(e.message))}
 function completeOrder(id){db.collection("orders").doc(id).update({status:"Completed",receiptSent:true}).catch(e=>alert(e.message))}
 render();
+<img id="avatarPreview" style="width:90px;height:90px;border-radius:50%;object-fit:cover;display:block;margin:10px auto">
+<label>Profile Photo</label>
+<input type="file" id="avatarFile" accept="image/*">
